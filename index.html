@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine App 💖</title>
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        text-align:center;
+        background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+        height:100vh;
+        margin:0;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        color:#fff;
+    }
+
+    h1{
+        font-size:40px;
+    }
+
+    button{
+        padding:15px 30px;
+        margin:10px;
+        border:none;
+        border-radius:30px;
+        font-size:18px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    #yesBtn{
+        background:#ff4d6d;
+        color:white;
+    }
+
+    #noBtn{
+        background:#333;
+        color:white;
+    }
+
+    #letter{
+        display:none;
+        background:white;
+        color:#333;
+        padding:30px;
+        border-radius:15px;
+        width:80%;
+        max-width:500px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.3);
+        margin-top:20px;
+    }
+
+    img{
+        width:100%;
+        border-radius:10px;
+        margin-top:15px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💖</h1>
+
+<div id="buttons">
+    <button id="yesBtn" onclick="showLetter()">YES 💕</button>
+    <button id="noBtn" onclick="shrinkNo()">NO 😢</button>
+</div>
+
+<div id="letter">
+    <h2>My Love Letter 💌</h2>
+    <p>
+        From the moment I met you, my world became brighter.
+        You make my days happier, my nights peaceful,
+        and my heart full of love.
+        Thank you for being you. ❤️
+    </p>
+
+    <p>
+        I promise to always care for you, support you,
+        and love you more each day.
+    </p>
+
+    <!-- Replace with your pictures -->
+    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7">
+    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70">
+</div>
+
+<script>
+let noSize = 1;
+
+function showLetter(){
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("buttons").style.display = "none";
+}
+
+function shrinkNo(){
+    noSize -= 0.15;
+    const noBtn = document.getElementById("noBtn");
+
+    if(noSize <= 0){
+        noBtn.style.display = "none";
+    } else {
+        noBtn.style.transform = `scale(${noSize})`;
+    }
+}
+</script>
+
+</body>
+</html>
